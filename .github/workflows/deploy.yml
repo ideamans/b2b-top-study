@@ -25,6 +25,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          # sitemap の lastmod を git の履歴から取るため、浅い clone にしない
+          fetch-depth: 0
       - uses: actions/setup-node@v5
         with:
           node-version: '24'
