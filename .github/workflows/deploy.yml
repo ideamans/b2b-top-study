@@ -49,11 +49,14 @@ jobs:
           echo "web-g6.ideamans.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIGLCxaKqmrmqj+co4nRE/b6DowWRirD0+CIv2potrL8" > ~/.ssh/known_hosts
 
       # 宛先は vhosts/b2b-top.whitepapers.ideamans.com/html の中からの相対
+      # /imagenext/ と /.htaccess は image/next（PHP版）がサーバー側に作ったもの。--delete で消さない。
+      # .htaccess が消えると、エラーは出ずに元画像の配信へ戻る
       - name: Deploy via rsync
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         run: |
           rsync -avz --delete \
             --exclude=/imagenext/ \
+            --exclude=/.htaccess \
             -e "ssh -i ~/.ssh/web-g6-deploy -o IdentitiesOnly=yes" \
             .vitepress/dist/ \
             root@web-g6.ideamans.com:
