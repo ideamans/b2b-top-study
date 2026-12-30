@@ -46,7 +46,7 @@ jobs:
           printf '%s\n' "$WEB_G6_DEPLOY_KEY" > ~/.ssh/web-g6-deploy
           chmod 600 ~/.ssh/web-g6-deploy
           # web-g6 のホスト鍵を固定する（ssh-keyscan で取ると、なりすましたサーバーにも繋いでしまう）
-          echo "66.42.39.68 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIO/AE8mcqA55qtO8MaQyAaSaWWF7355fPCEtuEzOQSmX" > ~/.ssh/known_hosts
+          echo "web-g6.ideamans.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIGLCxaKqmrmqj+co4nRE/b6DowWRirD0+CIv2potrL8" > ~/.ssh/known_hosts
 
       # 宛先は vhosts/b2b-top.whitepapers.ideamans.com/html の中からの相対
       - name: Deploy via rsync
@@ -56,12 +56,12 @@ jobs:
             --exclude=/imagenext/ \
             -e "ssh -i ~/.ssh/web-g6-deploy -o IdentitiesOnly=yes" \
             .vitepress/dist/ \
-            root@66.42.39.68:
+            root@web-g6.ideamans.com:
 
       # ナレッジの zip（検索・LLM向け）。門番が incoming/b2b-top.zip だけを置き換える
       - name: Send knowledge zip
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        run: ssh -i ~/.ssh/web-g6-deploy -o IdentitiesOnly=yes root@66.42.39.68 knowledge-zip < knowledge/b2b-top.zip
+        run: ssh -i ~/.ssh/web-g6-deploy -o IdentitiesOnly=yes root@web-g6.ideamans.com knowledge-zip < knowledge/b2b-top.zip
 
       - name: Remove SSH key
         if: always()
